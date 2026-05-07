@@ -73,7 +73,7 @@ func RunV(ctx context.Context, cmd string, args ...string) error {
 }
 
 // RunWith runs the given command, directing stderr to this program's stderr and
-// printing stdout to stdout if mage was run with -v.  It adds env to the
+// printing stdout to os.Stdout if MAGEFILE_VERBOSE is set.  It adds env to the
 // environment variables for the command being run. Environment variables should
 // be in the format name=value.
 func RunWith(ctx context.Context, env map[string]string, cmd string, args ...string) error {
@@ -106,9 +106,8 @@ func OutputWith(ctx context.Context, env map[string]string, cmd string, args ...
 }
 
 // Exec executes the command, piping its stdout and stderr to the given
-// writers. If the command fails, it will return an error that, if returned
-// from a target or mg.Deps call, will cause mage to exit with the same code as
-// the command failed with. Env is a list of environment variables to set when
+// writers. If the command fails, it will return an error that contains the
+// exit code of the failed command. Env is a list of environment variables to set when
 // running the command, these override the current environment variables set
 // (which are also passed to the command). cmd and args may include references
 // to environment variables in $FOO format, in which case these will be
